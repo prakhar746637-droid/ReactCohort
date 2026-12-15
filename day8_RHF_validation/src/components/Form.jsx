@@ -9,7 +9,7 @@ const Form = ({setUsers, setToggle}) => {
     reset,
     formState: { errors },
   } = useForm({
-    mode:"onChange"
+    mode:"onChange"   //User jaise-jaise input change kare, validation turant check karo.
   });
   let formSubmit = (data) => {
     console.log(data);

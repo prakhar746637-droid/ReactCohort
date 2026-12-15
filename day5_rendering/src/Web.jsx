@@ -1,11 +1,13 @@
+//form handling
+
 import React from 'react'
 import { useState } from 'react'
 
 /*
-Two type of input handlink
+Two type of input handling
 
 1. brutal force 
-jitne input utne use state:
+jitne input utne useState :
 
 
 const Web = () => {
@@ -36,8 +38,7 @@ const Web = () => {
 
 const Web = () => {
 
-    const [formData, setFormData] = useState({})
-    console.log(formData)
+    const [formData, setFormData] = useState({}) 
 
 return (
     
@@ -89,7 +90,7 @@ const Web = () => {
     <input name='passward' onChange={handelChange} type="text" placeholder='Pasword'/>    
 
 
-     <h1>This is name-{formData.name}</h1>
+    <h1>This is name-{formData.name}</h1>
     <h1>This is Email-{formData.email}</h1>
     <h1>This is pasword-{formData.pasword}</h1>
     

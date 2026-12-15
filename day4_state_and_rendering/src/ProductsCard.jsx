@@ -9,8 +9,8 @@ const ProductsCard = ({product, del}) => {
       </div>
       <div>
         <h2 className='font-semibold'>{product.name}</h2>
-        <p className='text-xs'>Category</p>
-        <p className='text-green-900'>Price</p>
+        <p className='text-xs'>{product.category}</p>
+        <p className='text-green-900'>{product.price}</p>
       </div>
       <button className='text-white p-2 bg-amber-900 rounded-2xl cursor-pointer'
       onClick={()=>del(product.id)}>Delete</button>

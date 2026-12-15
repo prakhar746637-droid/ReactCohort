@@ -1,48 +1,79 @@
-import React, { useState } from 'react'
+import React from "react";
+import { useState } from "react";
 
-const Register = ({setToggle, setUsers}) => {
-  const [formData, setFormData] = useState({
-     name: "",
-     email: "",
-     password: "",
-     image:"",
-  })
-  
-  
+const Register = ({ setToggle, setUsers }) => {
+  const [formData, setFormData] = useState({});
 
-  const handleChange=(e)=>{
-    let {name,value}=e.target
-    setFormData({...formData, [name]:value})
-  }
-  const handleSbmit =(e)=>{
-    e.preventDefault();
-    setUsers((prev)=>[...prev, formData])
-        setFormData({
-      name:"",
-      email:"",
-      password:"",
-      image:""
-    })
-    
-  }
+  const handleChange = (e) => {
+    let { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+  const handleSubmit = (e) => {
+    e.preventDefault(); //form ko  reload hone se rokne ke liye
+    // users.push(formData) ye formData ko usersmein push to kar dega but rerender nahi karega
+    setUsers((prev) => [...prev, formData]);
+    setFormData({
+      // submit karne ke baad input khali kar do
+      name: "",
+      email: "",
+      password: "",
+    });
+  };
   return (
-
-    <div className="bg-gray-400 w-90 p-4 rounded-2xl flex flex-col gap-4">
-      <form onSubmit={handleSbmit} className="flex flex-col gap-4 p-3" action="">
-        <h1>Register...</h1>
-
-        <input required value={formData.name} name='name' onChange={handleChange} className="p-2 border border-gray-600 rounded-2xl" type="text" placeholder="Name" />
-        <input required value={formData.email} name='email' onChange={handleChange} className="p-2 border border-gray-600 rounded-2xl" type="text" placeholder="Email" />
-        <input required value={formData.password} name='password' onChange={handleChange} className="p-2 border border-gray-600 rounded-2xl" type="password" placeholder="Password" />
-        <input required value={formData.image} name='image' onChange={handleChange} className="p-2 border border-gray-600 rounded-2xl" type="url" placeholder="Image URL" />
-
-        <button className="bg-black text-white rounded-2xl cursor-pointer p-2">Register</button>
+    <div className="bg-gray-300 p-6 w-100 rounded-xl flex flex-col gap-4">
+      <h1>Register</h1>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4" action="">
+        <input
+          required
+          value={formData.image} // for 2 way binding jisse input react ke control mein rahta hai(yaani formData mein default mein kuch store hai ya nahi)
+          name="image"
+          onChange={handleChange}
+          className="p-2 border border-gray-600 rounded-2xl"
+          type="url"
+          placeholder="image"
+        />
+        <input
+          required
+          value={formData.name} // for 2 way binding jisse input react ke control mein rahta hai(yaani formData mein default mein kuch store hai ya nahi)
+          name="name"
+          onChange={handleChange}
+          className="p-2 border border-gray-600 rounded-2xl"
+          type="text"
+          placeholder="Name"
+        />
+        <input
+          required
+          value={formData.email} // for 2 way binding jisse input react ke control mein rahta hai(yaani formData mein default mein kuch store hai ya nahi)
+          name="email"
+          onChange={handleChange}
+          className="p-2 border border-gray-600 rounded-2xl"
+          type="text"
+          placeholder="Email"
+        />
+        <input
+          required
+          value={formData.password} // for 2 way binding jisse input react ke control mein rahta hai
+          name="password"
+          onChange={handleChange}
+          className="p-2 border border-gray-600 rounded-2xl"
+          type="password"
+          placeholder="Password"
+        />
+        <button className="bg-blue-600 border border-blue-800 cursor-pointer p-2 rounded-2xl">
+          Register
+        </button>
       </form>
-      <p>Have an Account? <span onClick={
-        ()=>{setToggle((prev)=>!prev)}
-      } className="text-blue-700 cursor-pointer" >Register here</span></p>
+      <p>
+        Already have an Account?{" "}
+        <span
+          onClick={() => setToggle((prev) => !prev)}
+          className="text-blue-600 cursor-pointer"
+        >
+          Login hear
+        </span>
+      </p>
     </div>
-  )
-}
+  );
+};
 
-export default Register
+export default Register;
