@@ -1,34 +1,36 @@
-import React,{useState} from "react";
+// npm i nanoid
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import { nanoid } from 'nanoid'
+import { nanoid } from "nanoid";
 
-const Form = ({setUsers,users, setToggle, updatedData}) => {
-
+const Form = ({ setUsers, users, setToggle, updatedData }) => {
   let {
     register,
     handleSubmit,
     reset,
     formState: { errors },
   } = useForm({
-    mode:"onChange",
-    defaultValues:updatedData,
+    mode: "onChange",
+    defaultValues: updatedData,
   });
   let formSubmit = (data) => {
-    if(updatedData){
-      setUsers((prev)=>{
-        return prev.map((val)=>{
-          return val.id === updatedData.id ? {...data} : val
-        })
-      })
-
+    if (updatedData) {
+      setUsers((prev) => {
+        return prev.map((val) => {
+          // yaha id nanoid se aayi hai
+          return val.id === updatedData.id ? { ...data } : val;
+        });
+      });
+    } else {
+      // har card ko uniqe id dene ke liye nanoid ka use kiya gaya hai
+      // jise install karne ke liye "npm i nanoid" and then import updatedData.id
+      // updatedData.id mein id yahi se aayi hai
+      let arr = [...users, { ...data, id: nanoid() }];
+      setUsers(arr);
+      localStorage.setItem("users", JSON.stringify(arr));
     }
-      else{
-        let arr = [...users,{...data, id: nanoid(),}]
-        setUsers(arr)
-        localStorage.setItem("users", JSON.stringify(arr))
-      }
-    reset()
-    setToggle((prev)=>!prev)
+    reset();
+    setToggle((prev) => !prev);
   };
   return (
     <div className="flex flex-col gap-6 bg-black items-center p-4 rounded">
@@ -45,13 +47,13 @@ const Form = ({setUsers,users, setToggle, updatedData}) => {
         />
         {errors.name && <p className="text-red-500">{errors.name.message}</p>}
         <input
-          {...register("email", { required: "Email is requared",
-            pattern:{
-                value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                message: "plz enter valid email",
-
-            }
-           })}
+          {...register("email", {
+            required: "Email is requared",
+            pattern: {
+              value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+              message: "plz enter valid email",
+            },
+          })}
           className="p-2 rounded-xl outline-0 border border-yellow-700"
           type="email"
           placeholder="Email"

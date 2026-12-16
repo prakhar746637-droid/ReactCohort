@@ -1,21 +1,20 @@
-import React,{useState} from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 
-const Form = ({setUsers, setToggle}) => {
-
+const Form = ({ setUsers, setToggle }) => {
   let {
     register,
     handleSubmit,
     reset,
     formState: { errors },
   } = useForm({
-    mode:"onChange"   //User jaise-jaise input change kare, validation turant check karo.
+    mode: "onChange", //User jaise-jaise input change kare, validation turant check karo.
   });
   let formSubmit = (data) => {
     console.log(data);
-    setUsers((prev)=>[...prev,data])
-    reset()
-    setToggle((prev)=>!prev)
+    setUsers((prev) => [...prev, data]);
+    reset();
+    setToggle((prev) => !prev);
   };
   return (
     <div className="flex flex-col gap-6 bg-black items-center p-4 rounded">
@@ -32,13 +31,13 @@ const Form = ({setUsers, setToggle}) => {
         />
         {errors.name && <p className="text-red-500">{errors.name.message}</p>}
         <input
-          {...register("email", { required: "Email is requared",
-            pattern:{
-                value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                message: "plz enter valid email",
-
-            }
-           })}
+          {...register("email", {
+            required: "Email is requared",
+            pattern: {
+              value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+              message: "plz enter valid email",
+            },
+          })}
           className="p-2 rounded-xl outline-0 border border-yellow-700"
           type="email"
           placeholder="Email"
