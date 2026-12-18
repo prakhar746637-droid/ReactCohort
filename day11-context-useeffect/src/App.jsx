@@ -1,28 +1,26 @@
-import React, { useContext, useState } from "react";
-import Home from "./components/Home";
+import React from "react";
 import About from "./components/About";
 import Contect from "./components/Contect";
-import { ContextProvider, MyStore } from "./context/MyContext";
+import Home from "./components/Home";
+import { useState } from "react";
+import { ContextProvider } from "../src/context/MyContext";
+import { useContext } from "react";
+import { MyStore } from "./context/MyContext";
+import { useEffect } from "react";
 
 const App = () => {
-  let { count, setCount } = useContext(MyStore);
-
+  useEffect(()=>{
+    console.log("App rerendeering");
+  },[])
+  const [count, setCount] = useState(0)
   return (
-    <div className="p-5 flex flex-col gap-5">
-      <h1>count - {count}</h1>
-      <button
-        className="bg-black text-white p-2 rounded cursor-pointer"
-        onClick={() => setCount(count + 1)}
-      >
-        Increment
-      </button>
-      {/*
-      <ContextProvider>
-      <Home />
-      </ContextProvider>
-      */}
-      <Home />
-      <About />
+    <div>
+      <h1>Count is - {count}</h1>
+      <button onClick={()=>setCount(count+1)}>Increment</button>
+      {/* <ContextProvider>
+        <Home />
+        <About />
+      </ContextProvider> */}
       <Contect />
     </div>
   );

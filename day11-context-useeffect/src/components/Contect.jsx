@@ -1,8 +1,8 @@
 import React from 'react'
 
 const Contect = () => {
-    console.log('Contect rendering');
-    
+  console.log("Contect is rerendering");
+  
   return (
     <div>
       <h1>Contect</h1>

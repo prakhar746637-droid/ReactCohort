@@ -1,66 +1,60 @@
-import React from "react";
+import React, { useContext } from "react";
+import { Star } from "lucide-react";
+import { MyShop } from "../context/MyWebsite";
 
-const ProductCard = ({ product,setCartItems }) => {
+const ProductCard = ({ product }) => {
+  let { setCartItems } = useContext(MyShop);
+
   return (
-    <div className="w-full max-w-sm bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden border border-slate-200">
-      
+    <div className="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200 hover:-translate-y-2">
       {/* Product Image */}
-      <div className="h-64 bg-slate-100 flex items-center justify-center p-6">
+      <div className="bg-gray-100 h-64 flex items-center justify-center p-6 overflow-hidden">
         <img
           src={product.image}
           alt={product.title}
-          className="h-full w-full object-contain hover:scale-105 transition duration-300"
+          className="h-full object-contain transition-transform duration-300 group-hover:scale-110"
         />
       </div>
 
-      {/* Product Details */}
-      <div className="p-5">
-
+      {/* Card Content */}
+      <div className="p-5 flex flex-col gap-3">
         {/* Category */}
-        <p className="text-xs uppercase tracking-wider text-amber-600 font-semibold mb-2">
+        <span className="w-fit bg-blue-100 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full capitalize">
           {product.category}
-        </p>
+        </span>
 
         {/* Title */}
-        <h2 className="text-lg font-bold text-slate-900 line-clamp-2 min-h-[56px]">
+        <h2 className="text-lg font-bold text-gray-800 line-clamp-2">
           {product.title}
         </h2>
 
         {/* Description */}
-        <p className="text-sm text-slate-500 mt-3 line-clamp-3 min-h-[60px]">
+        <p className="text-gray-500 text-sm line-clamp-2">
           {product.description}
         </p>
 
         {/* Rating */}
-        <div className="flex items-center gap-2 mt-4">
-          <div className="flex items-center gap-1 bg-amber-100 px-2 py-1 rounded-md">
-            <span className="text-amber-500">★</span>
-            <span className="text-sm font-semibold text-slate-800">
-              {product.rating.rate}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-1">
+            <Star className="fill-yellow-400 text-yellow-400" size={18} />
+            <span className="font-semibold">{product.rating.rate}</span>
+            <span className="text-gray-400 text-sm">
+              ({product.rating.count} Reviews)
             </span>
           </div>
 
-          <span className="text-sm text-slate-400">
-            ({product.rating.count} reviews)
+          <span className="text-2xl font-bold text-green-600">
+            ${product.price}
           </span>
         </div>
 
-        {/* Price + Button */}
-        <div className="flex items-center justify-between mt-5">
-          <div>
-            <p className="text-xs text-slate-400">Price</p>
-            <p className="text-2xl font-bold text-slate-900">
-              ${product.price}
-            </p>
-          </div>
-
-          <button 
-          onClick={()=>setCartItems((prev)=>[...prev,product])}
-          className="bg-amber-400 text-slate-900 font-semibold px-4 py-2.5 rounded-lg hover:bg-amber-500 transition duration-200 shadow-sm">
-            Add to Cart
-          </button>
-        </div>
-
+        {/* Button */}
+        <button
+          onClick={() => setCartItems((prev) => [...prev, product])}
+          className="mt-2 bg-black text-white py-3 rounded-xl font-semibold hover:bg-gray-800 transition duration-300 cursor-pointer"
+        >
+          Add to Cart
+        </button>
       </div>
     </div>
   );

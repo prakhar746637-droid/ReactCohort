@@ -1,10 +1,14 @@
-import { createContext, useState } from "react";
+import { useState } from "react";
+import { createContext } from "react";
 
-// consumer
+//consumer
 export const MyStore = createContext();
 
-//provider
+//Provider
 export const ContextProvider = ({ children }) => {
-    const [count, setCount] = useState(0)
-  return <MyStore.Provider value={{count,setCount}}>{children}</MyStore.Provider>;
+  const [count, setCount] = useState(0);
+  return (
+    // value mein duble object issliye lagaye kyoki value sirf ek chez bhej pati hai
+    <MyStore.Provider value={{ count, setCount }}>{children}</MyStore.Provider>
+  );
 };

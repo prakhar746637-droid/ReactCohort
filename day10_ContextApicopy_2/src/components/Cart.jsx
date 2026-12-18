@@ -1,97 +1,79 @@
-import React from "react";
+import React, { useContext } from "react";
+import { Star } from "lucide-react";
+import { MyShop } from "../context/MyWebsite";
 
-const Cart = ({ cartItems }) => {
+const Cart = () => {
+  let { cartItems } = useContext(MyShop);
+
   return (
-    <div className="min-h-screen bg-slate-100 p-6">
-
-      {/* Heading */}
-      <div className="max-w-6xl mx-auto mb-6">
-        <h1 className="text-3xl font-bold text-slate-900">
-          Shopping Cart
+    <div className="min-h-screen bg-gray-100 py-10">
+      <div className="max-w-6xl mx-auto px-5">
+        <h1 className="text-4xl font-bold mb-8">
+          Shopping Cart ({cartItems.length})
         </h1>
 
-        <p className="text-slate-500 mt-1">
-          {cartItems.length} items in your cart
-        </p>
-      </div>
-
-      {/* Cart */}
-      <div className="max-w-6xl mx-auto">
-
         {cartItems.length === 0 ? (
-          <div className="bg-white rounded-2xl shadow-md p-10 text-center">
-            <h2 className="text-2xl font-semibold text-slate-800">
-              Your cart is empty
+          <div className="bg-white rounded-xl p-10 text-center shadow">
+            <h2 className="text-2xl font-semibold text-gray-600">
+              Your Cart is Empty 🛒
             </h2>
-
-            <p className="text-slate-500 mt-2">
-              Add some products to your cart.
-            </p>
           </div>
         ) : (
-          <div className="space-y-4">
-
-            {cartItems.map((product) => (
-              <div
-                key={product.id}
-                className="bg-white rounded-2xl shadow-md p-4 flex flex-col sm:flex-row gap-5 items-center"
-              >
-
-                {/* Product Image */}
-                <div className="w-32 h-32 bg-slate-100 rounded-xl flex items-center justify-center p-4 shrink-0">
-                  <img
-                    src={product.image}
-                    alt={product.title}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-
-                {/* Product Details */}
-                <div className="flex-1 w-full">
-
-                  <p className="text-xs uppercase text-amber-600 font-semibold">
-                    {product.category}
-                  </p>
-
-                  <h2 className="text-lg font-bold text-slate-900 mt-1 line-clamp-2">
-                    {product.title}
-                  </h2>
-
-                  <div className="flex items-center gap-2 mt-2">
-                    <span className="bg-amber-100 text-slate-800 px-2 py-1 rounded-md text-sm font-semibold">
-                      ⭐ {product.rating.rate}
-                    </span>
-
-                    <span className="text-sm text-slate-400">
-                      ({product.rating.count} reviews)
-                    </span>
+          <div className="grid lg:grid-cols-3 gap-8">
+            {/* Cart Items */}
+            <div className="lg:col-span-2 space-y-5">
+              {cartItems.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-white rounded-xl shadow p-5 flex gap-5"
+                >
+                  {/* Product Image */}
+                  <div className="w-40 h-40 bg-gray-100 rounded-lg flex items-center justify-center">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="h-32 object-contain"
+                    />
                   </div>
 
-                  <p className="text-2xl font-bold text-slate-900 mt-3">
-                    ${product.price}
-                  </p>
+                  {/* Product Details */}
+                  <div className="flex-1 flex flex-col justify-between">
+                    <div>
+                      <span className="inline-block bg-blue-100 text-blue-600 text-xs px-3 py-1 rounded-full capitalize mb-2">
+                        {item.category}
+                      </span>
 
+                      <h2 className="text-xl font-semibold line-clamp-2">
+                        {item.title}
+                      </h2>
+
+                      <p className="text-gray-500 mt-2 line-clamp-2">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    <div className="flex justify-between items-center mt-5">
+                      <div className="flex items-center gap-1">
+                        <Star
+                          size={18}
+                          className="fill-yellow-400 text-yellow-400"
+                        />
+                        <span>{item.rating.rate}</span>
+                        <span className="text-gray-400">
+                          ({item.rating.count})
+                        </span>
+                      </div>
+
+                      <h3 className="text-2xl font-bold text-green-600">
+                        ${item.price}
+                      </h3>
+                    </div>
+                  </div>
                 </div>
-
-                {/* Actions */}
-                <div className="flex sm:flex-col gap-2 w-full sm:w-auto">
-
-                  <button className="flex-1 bg-slate-900 text-white px-5 py-2 rounded-lg hover:bg-slate-800 transition">
-                    Buy Now
-                  </button>
-
-                  <button className="flex-1 bg-red-100 text-red-600 px-5 py-2 rounded-lg hover:bg-red-200 transition">
-                    Remove
-                  </button>
-
-                </div>
-
-              </div>
-            ))}
-
+              ))}
+            </div>
           </div>
         )}
-
       </div>
     </div>
   );

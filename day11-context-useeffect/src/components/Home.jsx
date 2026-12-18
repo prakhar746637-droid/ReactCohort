@@ -1,14 +1,14 @@
-import React, { useContext } from 'react'
-import { MyStore } from '../context/MyContext'
+import React from 'react'
+import { useContext } from 'react'
+import {MyStore} from '../context/MyContext'
 
 const Home = () => {
-   let data = useContext(MyStore)
-   console.log(data);
-   
-    console.log('home rendering')
+  let {count,setCount} = useContext(MyStore)
+  
   return (
     <div>
-      <h1>Home</h1>
+      <h1>Count is - {count} </h1>
+      <button onClick={()=>setCount(count+1)}>Increment</button>
     </div>
   )
 }

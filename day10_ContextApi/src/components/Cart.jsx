@@ -6,15 +6,20 @@ const Cart = ({ cartItems }) => {
       {/* Heading */}
       <div className="max-w-6xl mx-auto mb-6">
         <h1 className="text-3xl font-bold text-slate-900">Shopping Cart</h1>
-
+        // length JavaScript Array ka built-in property hai
         <p className="text-slate-500 mt-1">
           {cartItems.length} items in your cart
         </p>
       </div>
-
       {/* Cart */}
+      // max-w-6xl = 72rem = 1152px
       <div className="max-w-6xl mx-auto">
         {cartItems.length === 0 ? (
+          // - shadow-sm = छोटी shadow
+          //- shadow = Normal shadow
+          //- shadow-md = Medium shadow
+          //- shadow-lg = बड़ी shadow
+          //- shadow-xl = Extra large shadow
           <div className="bg-white rounded-2xl shadow-md p-10 text-center">
             <h2 className="text-2xl font-semibold text-slate-800">
               Your cart is empty

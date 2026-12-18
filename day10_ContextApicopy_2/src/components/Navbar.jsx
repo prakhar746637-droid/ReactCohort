@@ -1,40 +1,21 @@
-import React from "react";
+import React, { useContext } from "react";
+import { MyShop } from "../context/MyWebsite";
 
-const Navbar = ({setIsCartOpen}) => {
+const Navbar = () => {
+  let { setIsCartOpen } = useContext(MyShop);
+
   return (
-    <div className="h-15 flex items-center justify-between bg-amber-400 text-slate-900 shadow-md p-2 rounded">
-      <div>LOGO</div>
-      <div className="flex gap-2">
-        <a
-          className="text-slate-900 font-medium hover:text-white transition"
-          href="https://github.com/prakhar746637-droid?tab=repositories"
-        >
-          Repo
-        </a>
-        <a
-          className="text-slate-900 font-medium hover:text-white transition"
-          href="https://github.com/prakhar746637-droid"
-        >
-          Overview
-        </a>
-        <a
-          onClick={()=>{setIsCartOpen(false)}}
-          className="text-slate-900 font-medium hover:text-white transition"
-          href="#"
-        >
+    <div className="bg-black text-amber-50 rounded p-5 flex items-center justify-between">
+      <div>logo</div>
+      <div className="flex gap-10 text-xl">
+        <p onClick={() => setIsCartOpen(false)} className="cursor-pointer">
           Home
-        </a>
-        <a
-          onClick={()=>{setIsCartOpen(true)}}
-          className="text-slate-900 font-medium hover:text-white transition"
-          href="#"
-        >
+        </p>
+        <p onClick={() => setIsCartOpen(true)} className="cursor-pointer">
           Cart
-        </a>
+        </p>
       </div>
-      <button
-      className="bg-slate-900 text-white px-4 py-2 rounded-lg hover:bg-slate-800 transition"
-      >Login</button>
+      <button>Login</button>
     </div>
   );
 };

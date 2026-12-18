@@ -1,9 +1,12 @@
-import React,{useState} from "react";
+import React, { useContext, useState } from "react";
+import ProductCard from "./components/ProductCard";
 import Navbar from "./components/Navbar";
-import ProductCard from "./components/Productcard";
 import Cart from "./components/Cart";
+import { MyShop } from "./context/MyWebsite";
 
 const App = () => {
+  let { isCartOpen } = useContext(MyShop);
+
   let products = [
     {
       id: 1,
@@ -276,20 +279,19 @@ const App = () => {
       },
     },
   ];
-  const [isCartOpen, setIsCartOpen] = useState(false)
-  const [cartItems, setCartItems] = useState([])
 
   return (
-    <div className="h-screen p-4 flex flex-col gap-4 ">
-      <Navbar setIsCartOpen={setIsCartOpen}/>
+    <div className="h-screen p-4 flex flex-col gap-4">
+      <Navbar />
+
       {isCartOpen ? (
         <div>
-          <Cart cartItems={cartItems}/>
+          <Cart />
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+        <div className="grid grid-cols-5 gap-4">
           {products.map((val) => {
-            return <ProductCard key={val.id} product={val} setCartItems={setCartItems}/>;
+            return <ProductCard key={val.id} product={val} />;
           })}
         </div>
       )}
