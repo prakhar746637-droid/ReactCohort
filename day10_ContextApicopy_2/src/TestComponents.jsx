@@ -8,7 +8,7 @@ const TestComponents = () => {
     const [data, setData] = useState()
   return (
     <div>
-      <h1>Hey..</h1>
+      <h1>Hey prakhar..</h1>
       <Comp1 data={data}/>
     </div>
   )
